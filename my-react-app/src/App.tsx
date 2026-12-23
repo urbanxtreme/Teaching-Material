@@ -1,11 +1,15 @@
 
-import { useState } from "react";
+import { Routes, Route, Navigate } from "react-router-dom";
 
 import Sidebar from "./components/Sidebar";
 import Header from "./components/Header";
-import StatCard from "./components/StatCard";
+import DashboardPage from "./pages/DashboardPage";
 import LeadsPage from "./pages/LeadsPage";
-
+import OpportunitiesPage from "./pages/OpportunitiesPage";
+import ActivitiesPage from "./pages/ActivitiesPage";
+import CustomersPage from "./pages/CustomersPage";
+import ReportsPage from "./pages/ReportsPage";
+import { useState } from "react";
 import { leads as initialLeads } from "./data/leads";
 import type { Lead } from "./types";
 
@@ -14,20 +18,6 @@ function App() {
     initialLeads
   );
 
-  const totalLeads = leadList.length;
-
-  const newLeads = leadList.filter(
-    (lead) => lead.status === "New"
-  ).length;
-
-  const interestedLeads = leadList.filter(
-    (lead) => lead.status === "Interested"
-  ).length;
-
-  const convertedLeads = leadList.filter(
-    (lead) => lead.status === "Converted"
-  ).length;
-
   return (
     <div className="app">
       <Sidebar />
@@ -35,40 +25,52 @@ function App() {
       <main className="main-content">
         <Header />
 
-        <section className="dashboard">
-          <h2>Overview</h2>
+        <Routes>
+          <Route
+            path="/"
+            element={<Navigate to="/dashboard" replace />}
+          />
 
-          <div className="stats-grid">
-            <StatCard
-              title="Total Leads"
-              value={totalLeads}
-              description="All assigned leads"
-            />
+          <Route
+            path="/dashboard"
+            element={<DashboardPage leads={leadList} />}
+          />
 
-            <StatCard
-              title="New Leads"
-              value={newLeads}
-              description="Recently added"
-            />
+          <Route
+            path="/leads"
+            element={
+              <LeadsPage
+                leads={leadList}
+                setLeads={setLeadList}
+              />
+            }
+          />
 
-            <StatCard
-              title="Interested Leads"
-              value={interestedLeads}
-              description="Potential customers"
-            />
+          <Route
+            path="/customers"
+            element={<CustomersPage />}
+          />
 
-            <StatCard
-              title="Converted Leads"
-              value={convertedLeads}
-              description="Successfully converted"
-            />
-          </div>
-        </section>
+          <Route
+            path="/opportunities"
+            element={<OpportunitiesPage />}
+          />
 
-        <LeadsPage
-          leads={leadList}
-          setLeads={setLeadList}
-        />
+          <Route
+            path="/activities"
+            element={<ActivitiesPage />}
+          />
+
+          <Route
+            path="/reports"
+            element={<ReportsPage />}
+          />
+
+          <Route
+            path="*"
+            element={<h2>404 - Page Not Found</h2>}
+          />
+        </Routes>
       </main>
     </div>
   );
