@@ -8,7 +8,8 @@ function Header() {
     "/leads": "Leads Management",
     "/customers": "Customers",
     "/opportunities": "Opportunities",
-    "/activities": "Activities"
+    "/activities": "Activities",
+    "/reports": "Reports"
   };
 
   const currentPage =
