@@ -9,7 +9,10 @@ export const leads: Lead[] = [
     phone: "9876543210",
     company: "Tech Solutions",
     status: "New",
-    assignedTo: "Rahul"
+    assignedTo: "Rahul",
+    source: "Website",
+    createdAt: "2026-12-01",
+    notes: "Interested in software services."
   },
   {
     id: 2,
@@ -18,7 +21,10 @@ export const leads: Lead[] = [
     phone: "9876543211",
     company: "Creative Studio",
     status: "Interested",
-    assignedTo: "Akhil"
+    assignedTo: "Akhil",
+    source: "Referral",
+    createdAt: "2026-12-03",
+    notes: "Requested a product demonstration."
   },
   {
     id: 3,
@@ -27,7 +33,10 @@ export const leads: Lead[] = [
     phone: "9876543212",
     company: "Digital Works",
     status: "Contacted",
-    assignedTo: "Rahul"
+    assignedTo: "Rahul",
+    source: "Social Media",
+    createdAt: "2026-12-05",
+    notes: "Follow up next week."
   },
   {
     id: 4,
@@ -36,7 +45,10 @@ export const leads: Lead[] = [
     phone: "9876543213",
     company: "Bright Solutions",
     status: "Converted",
-    assignedTo: "Anjali"
+    assignedTo: "Anjali",
+    source: "Website",
+    createdAt: "2026-12-07",
+    notes: "Successfully converted."
   },
   {
     id: 5,
@@ -45,7 +57,10 @@ export const leads: Lead[] = [
     phone: "9876543214",
     company: "NextGen Tech",
     status: "Qualified",
-    assignedTo: "Akhil"
+    assignedTo: "Akhil",
+    source: "Advertisement",
+    createdAt: "2026-12-09",
+    notes: "Discussing pricing."
   },
   {
     id: 6,
@@ -54,6 +69,9 @@ export const leads: Lead[] = [
     phone: "9876543215",
     company: "Pixel Studio",
     status: "Lost",
-    assignedTo: "Anjali"
+    assignedTo: "Anjali",
+    source: "Referral",
+    createdAt: "2026-12-11",
+    notes: "Customer selected another provider."
   }
 ];
