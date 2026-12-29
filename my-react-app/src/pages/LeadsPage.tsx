@@ -1,5 +1,3 @@
-
-import "./LeadsPage.css";
 import { useState, type FormEvent } from "react";
 import { leads as initialLeads } from "../data/leads";
 import type { Lead, LeadStatus } from "../types";
