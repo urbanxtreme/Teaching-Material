@@ -1,5 +1,10 @@
-import { useState, type FormEvent } from "react";
-import { leads as initialLeads } from "../data/leads";
+import {
+  useState,
+  type FormEvent,
+  type Dispatch,
+  type SetStateAction
+} from "react";
+
 import type { Lead, LeadStatus } from "../types";
 
 const emptyLead: Omit<Lead, "id"> = {
@@ -23,8 +28,12 @@ const statuses: LeadStatus[] = [
   "Lost"
 ];
 
-function LeadsPage() {
-  const [leadList, setLeadList] = useState<Lead[]>(initialLeads);
+interface LeadsPageProps {
+  leads: Lead[];
+  setLeads: Dispatch<SetStateAction<Lead[]>>;
+}
+
+function LeadsPage({ leads, setLeads }: LeadsPageProps) {
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("All");
   const [showForm, setShowForm] = useState(false);
@@ -34,7 +43,7 @@ function LeadsPage() {
     useState<Omit<Lead, "id">>(emptyLead);
   const [error, setError] = useState("");
 
-  const filteredLeads = leadList.filter((lead) => {
+  const filteredLeads = leads.filter((lead) => {
     const text = search.toLowerCase();
 
     const matchesSearch =
@@ -73,7 +82,7 @@ function LeadsPage() {
     }
 
     if (
-      leadList.some(
+      leads.some(
         (lead) =>
           lead.email.toLowerCase() === formData.email.toLowerCase() &&
           lead.id !== editingId
@@ -84,13 +93,13 @@ function LeadsPage() {
     }
 
     if (editingId !== null) {
-      setLeadList((previous) =>
+      setLeads((previous) =>
         previous.map((lead) =>
           lead.id === editingId ? { ...lead, ...formData } : lead
         )
       );
     } else {
-      setLeadList((previous) => [
+      setLeads((previous) => [
         ...previous,
         { id: Date.now(), ...formData }
       ]);
@@ -104,7 +113,7 @@ function LeadsPage() {
   function deleteLead(id: number) {
     if (!window.confirm("Delete this lead?")) return;
 
-    setLeadList((previous) =>
+    setLeads((previous) =>
       previous.filter((lead) => lead.id !== id)
     );
 
@@ -112,7 +121,7 @@ function LeadsPage() {
   }
 
   function updateStatus(id: number, status: LeadStatus) {
-    setLeadList((previous) =>
+    setLeads((previous) =>
       previous.map((lead) =>
         lead.id === id ? { ...lead, status } : lead
       )
@@ -130,7 +139,7 @@ function LeadsPage() {
   }
 
   const countByStatus = (status: LeadStatus) =>
-    leadList.filter((lead) => lead.status === status).length;
+    leads.filter((lead) => lead.status === status).length;
 
   return (
     <section className="crm-page">
@@ -148,7 +157,7 @@ function LeadsPage() {
       <div className="crm-stats">
         <div className="crm-stat">
           <span>Total Leads</span>
-          <strong>{leadList.length}</strong>
+          <strong>{leads.length}</strong>
         </div>
         <div className="crm-stat">
           <span>New</span>
