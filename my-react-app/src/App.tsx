@@ -3,20 +3,19 @@ import { Routes, Route, Navigate } from "react-router-dom";
 
 import Sidebar from "./components/Sidebar";
 import Header from "./components/Header";
+
 import DashboardPage from "./pages/DashboardPage";
 import LeadsPage from "./pages/LeadsPage";
 import OpportunitiesPage from "./pages/OpportunitiesPage";
 import ActivitiesPage from "./pages/ActivitiesPage";
 import CustomersPage from "./pages/CustomersPage";
 import ReportsPage from "./pages/ReportsPage";
-import { useState } from "react";
+
 import { leads as initialLeads } from "./data/leads";
 import type { Lead } from "./types";
 
 function App() {
-  const [leadList, setLeadList] = useState<Lead[]>(
-    initialLeads
-  );
+  const leadList: Lead[] = initialLeads;
 
   return (
     <div className="app">
@@ -36,20 +35,9 @@ function App() {
             element={<DashboardPage leads={leadList} />}
           />
 
-          <Route
-            path="/leads"
-            element={
-              <LeadsPage
-                leads={leadList}
-                setLeads={setLeadList}
-              />
-            }
-          />
+          <Route path="/leads" element={<LeadsPage />} />
 
-          <Route
-            path="/customers"
-            element={<CustomersPage />}
-          />
+          <Route path="/customers" element={<CustomersPage />} />
 
           <Route
             path="/opportunities"
@@ -61,10 +49,7 @@ function App() {
             element={<ActivitiesPage />}
           />
 
-          <Route
-            path="/reports"
-            element={<ReportsPage />}
-          />
+          <Route path="/reports" element={<ReportsPage />} />
 
           <Route
             path="*"
